@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Productivity Tips</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            pointer-events: none;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .app-container {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 3.5rem;
+            max-width: 680px;
+            width: 100%;
+            box-shadow: 
+                0 32px 64px rgba(31, 38, 135, 0.15),
+                0 8px 32px rgba(31, 38, 135, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 24px;
+            pointer-events: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+                filter: blur(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+
+        .app-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .app-title {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 50%, #667eea 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .app-subtitle {
+            font-size: 1.2rem;
+            color: rgba(45, 55, 72, 0.8);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            line-height: 1.5;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tip-counter {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .tip-container {
+            background: rgba(248, 250, 252, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2.5rem 0;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 40px rgba(31, 38, 135, 0.08),
+                0 4px 16px rgba(31, 38, 135, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .tip-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 32px 64px rgba(31, 38, 135, 0.12),
+                0 8px 32px rgba(31, 38, 135, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .tip-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .tip-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-8px) rotate(1deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-8px) rotate(-1deg);
+            }
+        }
+
+        .tip-text {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #2d3748;
+            font-weight: 500;
+            animation: slideIn 0.6s ease-out;
+            max-width: 520px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+                filter: blur(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .tip-category {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+            backdrop-filter: blur(10px);
+            color: #667eea;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tip-category:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 8px 32px rgba(102, 126, 234, 0.25),
+                0 4px 16px rgba(102, 126, 234, 0.15);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            background-position: 100% 0;
+            box-shadow: 
+                0 12px 48px rgba(102, 126, 234, 0.35),
+                0 8px 24px rgba(102, 126, 234, 0.25);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(1.01);
+            transition: all 0.1s ease;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: #667eea;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 
+                0 4px 16px rgba(102, 126, 234, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary::before {
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(102, 126, 234, 0.3),
+                0 4px 16px rgba(102, 126, 234, 0.2);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 3rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 1rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            flex: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(31, 38, 135, 0.05);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(45, 55, 72, 0.7);
+            margin-top: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .favorites {
+            margin-top: 3rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .favorites h3 {
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .favorite-tip {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: left;
+            font-size: 0.95rem;
+            color: #2d3748;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(31, 38, 135, 0.05);
+        }
+
+        .favorite-tip:hover {
+            transform: translateY(-2px);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                padding: 2rem;
+                margin: 1rem;
+                max-width: 100%;
+            }
+
+            .app-title {
+                font-size: 2.2rem;
+            }
+
+            .app-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .tip-container {
+                padding: 2rem;
+                min-height: 180px;
+            }
+
+            .tip-text {
+                font-size: 1.2rem;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 240px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stat-item {
+                padding: 1.25rem 1rem;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .heart {
+            color: #e74c3c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+        }
+
+        .heart:hover {
+            transform: scale(1.2);
+        }
+
+        .heart.favorited {
+            color: #e74c3c;
+            animation: heartBeat 0.6s ease;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <h1 class="app-title">💡 Daily Productivity Tips</h1>
+            <p class="app-subtitle">Boost your productivity with proven strategies and insights</p>
+            <div class="tip-counter">
+                Tip <span id="tipCounter">1</span> of <span id="totalTips">50</span>
+            </div>
+        </div>
+
+        <div class="tip-container" id="tipContainer">
+            <div class="tip-icon" id="tipIcon">🚀</div>
+            <div class="tip-text" id="tipText">
+                Click "Get New Tip" to discover your first productivity insight!
+            </div>
+            <div class="tip-category" id="tipCategory">Welcome</div>
+            <span class="heart" id="favoriteBtn" onclick="toggleFavorite()" title="Add to favorites">♡</span>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="newTipBtn" onclick="getRandomTip()">
+                Get New Tip
+            </button>
+            <button class="btn btn-secondary" onclick="copyTip()">
+                📋 Copy Tip
+            </button>
+            <button class="btn btn-secondary" onclick="toggleFavorites()">
+                ⭐ Favorites (<span id="favoriteCount">0</span>)
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="tipsRead">0</span>
+                <span class="stat-label">Tips Read</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="streakCount">0</span>
+                <span class="stat-label">Day Streak</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="favoriteStats">0</span>
+                <span class="stat-label">Favorites</span>
+            </div>
+        </div>
+
+        <div class="favorites" id="favoritesSection" style="display: none;">
+            <h3>⭐ Your Favorite Tips</h3>
+            <div id="favoritesList">
+                <p style="color: #666; font-style: italic;">No favorites yet. Heart some tips to save them!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Productivity tips database
+        const productivityTips = [
+            { text: "Use the 2-minute rule: If something takes less than 2 minutes, do it immediately instead of adding it to your to-do list.", icon: "⏱️", category: "Time Management" },
+            { text: "Try the Pomodoro Technique: Work for 25 minutes, then take a 5-minute break. This helps maintain focus and prevents burnout.", icon: "🍅", category: "Focus" },
+            { text: "Start your day by tackling your most important task first, when your energy and focus are at their peak.", icon: "🌅", category: "Prioritization" },
+            { text: "Keep a 'done' list alongside your to-do list. Reviewing accomplishments boosts motivation and confidence.", icon: "✅", category: "Motivation" },
+            { text: "Use the 80/20 rule: Focus on the 20% of tasks that produce 80% of your results.", icon: "📊", category: "Efficiency" },
+            { text: "Batch similar tasks together. Handle all your emails at once, make all your calls in one session.", icon: "📦", category: "Organization" },
+            { text: "Set up your workspace the night before. A prepared environment leads to a productive morning.", icon: "🏢", category: "Preparation" },
+            { text: "Use keyboard shortcuts to save time on repetitive computer tasks. Just 5 shortcuts can save hours per week.", icon: "⌨️", category: "Technology" },
+            { text: "Practice the 'touch it once' rule for emails and documents. Read, decide, and act immediately.", icon: "📧", category: "Communication" },
+            { text: "Take regular breaks. Your brain needs rest to maintain peak performance throughout the day.", icon: "☕", category: "Wellness" },
+            { text: "Use time-blocking: Schedule specific time slots for different types of work in your calendar.", icon: "📅", category: "Planning" },
+            { text: "Eliminate one distraction from your workspace each week. A clean, organized space promotes clear thinking.", icon: "🧹", category: "Environment" },
+            { text: "Write down your top 3 priorities each morning. Having a clear focus prevents decision fatigue.", icon: "🎯", category: "Prioritization" },
+            { text: "Use the 'two-day rule' for important decisions. Sleep on it twice before committing to major choices.", icon: "🤔", category: "Decision Making" },
+            { text: "Learn to say 'no' gracefully. Every 'yes' to one thing is a 'no' to something else.", icon: "🚫", category: "Boundaries" },
+            { text: "Automate recurring tasks with tools and templates. Set up systems that work for you while you sleep.", icon: "🤖", category: "Automation" },
+            { text: "Use the 'parking lot' method for distracting thoughts during focused work. Write them down to address later.", icon: "🅿️", category: "Focus" },
+            { text: "Plan your week on Sunday. Having a roadmap makes Monday mornings less overwhelming.", icon: "🗺️", category: "Planning" },
+            { text: "Keep a water bottle at your desk. Proper hydration improves cognitive function and energy levels.", icon: "💧", category: "Health" },
+            { text: "Use natural light when possible. It regulates your circadian rhythm and improves alertness.", icon: "☀️", category: "Environment" },
+            { text: "Practice the 'one-touch email' rule: Open, read, and either respond, delete, or file each email immediately.", icon: "📮", category: "Communication" },
+            { text: "Set specific times for checking social media and news. Constant notifications kill productivity.", icon: "📱", category: "Digital Wellness" },
+            { text: "Use a physical notebook for brainstorming. Writing by hand activates different parts of your brain.", icon: "📝", category: "Creativity" },
+            { text: "Create templates for frequently used documents and responses. Work smarter, not harder.", icon: "📄", category: "Efficiency" },
+            { text: "Practice deep breathing before starting important tasks. It centers your mind and reduces stress.", icon: "🫁", category: "Mindfulness" },
+            { text: "Set a daily shutdown ritual. Having a clear end to your workday improves work-life balance.", icon: "🔒", category: "Balance" },
+            { text: "Use the 'Swiss cheese' method: Poke holes in large tasks by working on small parts randomly.", icon: "🧀", category: "Task Management" },
+            { text: "Keep healthy snacks at your workspace. Stable blood sugar levels maintain consistent energy and focus.", icon: "🥜", category: "Nutrition" },
+            { text: "Review and adjust your systems weekly. What got you here won't necessarily get you there.", icon: "🔄", category: "Improvement" },
+            { text: "Use the 'fresh eyes' principle: Take a break from difficult problems and return with a new perspective.", icon: "👀", category: "Problem Solving" },
+            { text: "Delegate tasks that others can do 80% as well as you. Focus your time on high-impact activities.", icon: "🤝", category: "Leadership" },
+            { text: "Create a 'someday/maybe' list for ideas that aren't current priorities. Capture everything, act selectively.", icon: "💭", category: "Idea Management" },
+            { text: "Use music strategically: upbeat for energy, instrumental for focus, silence for deep thinking.", icon: "🎵", category: "Environment" },
+            { text: "Prepare for meetings by setting clear objectives and time limits. Respect everyone's time.", icon: "⏰", category: "Meetings" },
+            { text: "Use the 'minimum effective dose' principle: Find the smallest amount of effort that produces the desired result.", icon: "💊", category: "Efficiency" },
+            { text: "Keep a success journal. Recording wins, big and small, builds momentum and confidence.", icon: "🏆", category: "Motivation" },
+            { text: "Practice single-tasking. Multitasking actually reduces productivity and increases errors.", icon: "1️⃣", category: "Focus" },
+            { text: "Use voice recording for capturing ideas while commuting or walking. Turn travel time into thinking time.", icon: "🎤", category: "Mobility" },
+            { text: "Set up automatic savings for your time: unsubscribe from unnecessary emails and notifications.", icon: "💰", category: "Digital Declutter" },
+            { text: "Use the 'calendar, not to-do list' approach for important tasks. Scheduled tasks are more likely to get done.", icon: "📆", category: "Scheduling" },
+            { text: "Practice the 'good enough' principle for non-critical tasks. Perfectionism can be the enemy of progress.", icon: "👍", category: "Perfectionism" },
+            { text: "Create a personal knowledge base: document processes, insights, and lessons learned for future reference.", icon: "📚", category: "Knowledge Management" },
+            { text: "Use standing or walking meetings for brainstorming sessions. Physical movement stimulates creative thinking.", icon: "🚶", category: "Meetings" },
+            { text: "Implement a 'weekly review' habit: assess what worked, what didn't, and adjust your approach accordingly.", icon: "📋", category: "Reflection" },
+            { text: "Use color coding for different types of tasks or priorities. Visual organization helps quick decision-making.", icon: "🌈", category: "Visual Management" },
+            { text: "Practice 'productive procrastination': when avoiding one task, do another productive task instead.", icon: "🔄", category: "Psychology" },
+            { text: "Set up a dedicated workspace, even if it's just a specific corner of a room. Physical boundaries create mental boundaries.", icon: "🏠", category: "Remote Work" },
+            { text: "Use the 'energy management' approach: align your most challenging tasks with your peak energy times.", icon: "⚡", category: "Energy Management" },
+            { text: "Create 'if-then' plans: 'If X happens, then I will do Y.' Pre-made decisions reduce mental load.", icon: "🔀", category: "Decision Making" },
+            { text: "End each day by writing down three things you accomplished. Positive closure improves next-day motivation.", icon: "🌙", category: "Daily Habits" }
+        ];
+
+        // App state
+        let currentTipIndex = -1;
+        let tipsRead = parseInt(localStorage.getItem('tipsRead')) || 0;
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        let showingFavorites = false;
+        let lastVisit = localStorage.getItem('lastVisit') || new Date().toDateString();
+        let streakCount = parseInt(localStorage.getItem('streakCount')) || 0;
+
+        // Initialize app
+        function initApp() {
+            updateStats();
+            updateFavoriteButton();
+            
+            // Check if it's a new day for streak counting
+            const today = new Date().toDateString();
+            if (lastVisit !== today) {
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                
+                if (lastVisit === yesterday.toDateString()) {
+                    streakCount++;
+                } else if (lastVisit !== today) {
+                    streakCount = 1;
+                }
+                
+                localStorage.setItem('streakCount', streakCount.toString());
+                localStorage.setItem('lastVisit', today);
+            }
+        }
+
+        // Get random tip
+        function getRandomTip() {
+            const container = document.getElementById('tipContainer');
+            container.classList.add('loading');
+            
+            setTimeout(() => {
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * productivityTips.length);
+                } while (randomIndex === currentTipIndex && productivityTips.length > 1);
+                
+                currentTipIndex = randomIndex;
+                const tip = productivityTips[currentTipIndex];
+                
+                document.getElementById('tipIcon').textContent = tip.icon;
+                document.getElementById('tipText').textContent = tip.text;
+                document.getElementById('tipCategory').textContent = tip.category;
+                
+                // Update counter
+                document.getElementById('tipCounter').textContent = currentTipIndex + 1;
+                document.getElementById('totalTips').textContent = productivityTips.length;
+                
+                // Update stats
+                tipsRead++;
+                localStorage.setItem('tipsRead', tipsRead.toString());
+                updateStats();
+                updateFavoriteButton();
+                
+                container.classList.remove('loading');
+            }, 300);
+        }
+
+        // Toggle favorite
+        function toggleFavorite() {
+            if (currentTipIndex === -1) return;
+            
+            const tip = productivityTips[currentTipIndex];
+            const favoriteBtn = document.getElementById('favoriteBtn');
+            
+            const existingIndex = favorites.findIndex(fav => fav.text === tip.text);
+            
+            if (existingIndex === -1) {
+                favorites.push(tip);
+                favoriteBtn.textContent = '♥';
+                favoriteBtn.classList.add('favorited');
+                setTimeout(() => favoriteBtn.classList.remove('favorited'), 600);
+            } else {
+                favorites.splice(existingIndex, 1);
+                favoriteBtn.textContent = '♡';
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateStats();
+            updateFavoritesList();
+        }
+
+        // Update favorite button
+        function updateFavoriteButton() {
+            if (currentTipIndex === -1) return;
+            
+            const tip = productivityTips[currentTipIndex];
+            const favoriteBtn = document.getElementById('favoriteBtn');
+            const isFavorite = favorites.some(fav => fav.text === tip.text);
+            
+            favoriteBtn.textContent = isFavorite ? '♥' : '♡';
+        }
+
+        // Copy tip to clipboard
+        async function copyTip() {
+            if (currentTipIndex === -1) return;
+            
+            const tip = productivityTips[currentTipIndex];
+            const textToCopy = `${tip.text}\n\nCategory: ${tip.category}\n\n- Daily Productivity Tips`;
+            
+            try {
+                await navigator.clipboard.writeText(textToCopy);
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                btn.style.background = '#28a745';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            } catch (err) {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                alert('Tip copied to clipboard!');
+            }
+        }
+
+        // Toggle favorites section
+        function toggleFavorites() {
+            const section = document.getElementById('favoritesSection');
+            showingFavorites = !showingFavorites;
+            
+            if (showingFavorites) {
+                section.style.display = 'block';
+                updateFavoritesList();
+                event.target.textContent = '▲ Hide Favorites';
+            } else {
+                section.style.display = 'none';
+                event.target.innerHTML = `⭐ Favorites (<span id="favoriteCount">${favorites.length}</span>)`;
+            }
+        }
+
+        // Update favorites list
+        function updateFavoritesList() {
+            const favoritesList = document.getElementById('favoritesList');
+            
+            if (favorites.length === 0) {
+                favoritesList.innerHTML = '<p style="color: #666; font-style: italic;">No favorites yet. Heart some tips to save them!</p>';
+                return;
+            }
+            
+            favoritesList.innerHTML = favorites.map((tip, index) => `
+                <div class="favorite-tip" onclick="showFavoriteTip(${index})">
+                    <strong>${tip.icon} ${tip.category}:</strong><br>
+                    ${tip.text}
+                </div>
+            `).join('');
+        }
+
+        // Show favorite tip
+        function showFavoriteTip(index) {
+            const tip = favorites[index];
+            document.getElementById('tipIcon').textContent = tip.icon;
+            document.getElementById('tipText').textContent = tip.text;
+            document.getElementById('tipCategory').textContent = tip.category;
+            
+            // Find the current tip index in the main array
+            currentTipIndex = productivityTips.findIndex(t => t.text === tip.text);
+            document.getElementById('tipCounter').textContent = currentTipIndex + 1;
+            
+            updateFavoriteButton();
+            
+            // Scroll to tip
+            document.getElementById('tipContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('tipsRead').textContent = tipsRead;
+            document.getElementById('favoriteStats').textContent = favorites.length;
+            document.getElementById('favoriteCount').textContent = favorites.length;
+            document.getElementById('streakCount').textContent = streakCount;
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                getRandomTip();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFavorite();
+            } else if (e.key === 'c' || e.key === 'C') {
+                copyTip();
+            }
+        });
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Auto-generate tip on first visit
+        if (tipsRead === 0) {
+            setTimeout(getRandomTip, 1000);
+        }
+    </script>
+</body>
+</html>
